@@ -104,12 +104,15 @@
   .dlg input[type=number]{width:70px;padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
   .chip{font-size:12px;background:#eef2ff;color:#3730a3;padding:3px 8px;border-radius:999px}
   .done-banner{text-align:center;font-size:20px;font-weight:800;color:#facc15;margin-top:18px;display:none}
+  .noshow{margin-top:18px;background:rgba(255,255,255,.05);border:1px dashed rgba(148,163,184,.5);border-radius:14px;padding:12px 16px;text-align:center}
+  .noshow h4{margin:0 0 8px;font-size:15px;color:#cbd5e1;font-weight:800;letter-spacing:1px}
+  .noshow .nm{display:inline-block;margin:4px;padding:6px 14px;border-radius:999px;background:#334155;color:#e5e7eb;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
 <header>
   <h1>華亮第三屆會姐分組</h1>
-  <p>68 位會員 · 分四組（每組 17 人）· 四層順序：① 組長抽組 → ② 理監事 → ③ 會姐 → ④ 副祕書長 · 每層 亮1→亮2→亮3→亮4 輪流</p>
+  <p>共 74 人 · 69 位參加抽籤分四組 · 四層順序：① 組長抽組 → ② 理監事 → ③ 會員 → ④ 副祕書長 · 每層 亮1→亮2→亮3→亮4 輪流 · 另 5 位不參加抽籤</p>
 </header>
 
 <div class="wrap">
@@ -137,6 +140,7 @@
   </div>
 
   <div class="groups" id="groups"></div>
+  <div class="noshow" id="noshow"></div>
   <div class="done-banner" id="doneBanner">🎉 全部抽完囉！四組分組完成 🎉</div>
 </div>
 
@@ -161,24 +165,25 @@
 // ===== 資料 =====
 // 綁定同組：用陣列表示。單人也用單元素陣列，方便統一處理。
 const RAW = [
-  ["林晏妘","陳美伈"],          // 宜蘭 · 同組
-  ["程靜芸","薛淑慧"],          // 桃園 · 同組
+  ["林晏妘","陳美伈"],          // 宜蘭
+  ["程靜芸","薛淑慧"],          // 桃園
   ["王瑩婷"],["高月珠"],["徐淑惠"],["黃薰瑤"],["李雪吟"],["蔡菲芳"],["林吟芝"],
-  ["林慧如"],["夏繼瓊"],["陳寧"],["謝麗珠"],["周金偉"],["李淑媛"],["梁美珠"],
+  ["林慧如"],["夏雨"],["陳寧"],["謝麗珠"],["周金偉"],["李淑媛"],["梁美珠"],
   ["王美婷"],["張凱淋"],["李燕青"],["張鶯"],["孫芳蘭"],["黃雪芬"],["許若慈"],
-  ["賴秀美"],["張齊玲"],["戴秀珍"],["陳惠湘"],["韓舜君"],["陳鳳敏"],["俞詩萍"],
-  ["莊倫綺"],["葛玟良"],["簡仁芳"],["林雅雯"],["洪靜姿"],["柯秀真"],["黃寶春"],
-  ["李何美英"],["趙惠珍"],["江宜汾"],["劉麗麗"],["蔡宜容"],["蔡麗雲"],["馮依苹"],
-  ["張德懿"],["洪小文"],["葉思妤"],["余莉媚"],["錢筠"],["陳金秀"],["陳翊婕"],
-  ["陳淑雯"],["連素岑"],["季蓉"],["鄭旭紋"],["黃如君"],["林芳儀"],["李逸蓁"],
-  ["謝麗鶯"],["林巧沄"],["林秉珍"],["張彤綾"],["黃鈺媖"],["陳貴英"],["黃佩琳"],
-  ["楊薇穎"]
+  ["賴秀美"],["張齊玲"],["戴秀珍"],["陳惠湘"],["韓舜君"],["陳鳳敏"],["黃鈺媖"],
+  ["陳貴英"],["黃佩琳"],["楊薇穎"],["謝麗櫻"],["張德懿"],["李逸蓁"],["黃寶春"],
+  ["連素岑"],["李何美英"],["簡仁芳"],["劉麗麗"],["吳佳憶"],["蔡宜蓉"],["林季蓉"],
+  ["江宜汾"],["洪小文"],["張彤陵"],["林芳儀"],["林雅雯"],["柯秀眞"],["葛玟良"],
+  ["陳淑雯"],["莊倫綺"],["葉思妤"],["趙惠珍"],["錢筠"],["蔡麗雲"],["洪靜姿"],
+  ["黃如君"],["馮依萍"],["林巧沄"],["林秉臻"],["陳翊婕"],["陳金秀"],["俞詩萍"],
+  ["鄭旭文"],["余莉媚"]
 ];
+const NOSHOW = ["游健玲","俞東美","吳貴妹","江秀玲","張雲喬"]; // 不參加抽籤
 const TAGS = {"林晏妘":"宜","陳美伈":"宜","程靜芸":"桃","薛淑慧":"桃"};
 const LEADERS = new Set(["王瑩婷","高月珠","薛淑慧","徐淑惠"]); // 組長
-const OFFICERS = new Set(["黃薰瑤","李雪吟","蔡菲芳","林吟芝","林慧如","夏繼瓊","陳寧","謝麗珠",
+const OFFICERS = new Set(["黃薰瑤","李雪吟","蔡菲芳","林吟芝","林慧如","夏雨","陳寧","謝麗珠",
   "周金偉","程靜芸","李淑媛","梁美珠","王美婷","張凱淋","李燕青","張鶯","孫芳蘭","黃雪芬",
-  "許若慈","賴秀美","張齊玲","戴秀珍","陳惠湘","韓舜君","陳鳳敏"]); // 理監事（25 位，王美婷去重）
+  "許若慈","賴秀美","張齊玲","戴秀珍","陳惠湘","韓舜君","陳鳳敏"]); // 理監事（25 位）
 const VICE_SEC = new Set(["黃鈺媖","陳貴英","黃佩琳","楊薇穎"]); // 副祕書長（第四層，4 位）
 // 抽籤四層順序：組長(1) → 理監事(2) → 會姐(3) → 副祕書長(4)。
 // 會姐＝不屬於前述任何身分者（含原一般會姐與尚未歸類的 12 位）。
@@ -264,7 +269,7 @@ function setup(){
   units.forEach(u=>queues[u.g].push(u));
   queues.forEach(q=>{ shuffle(q); q.sort((a,b)=>a.round-b.round); });
   curGroup=0; activeRound=1; spinning=false;
-  renderGroups(); updateCounter(); updateRoundBar(); updateLeadersBar();
+  renderGroups(); updateCounter(); updateRoundBar(); updateLeadersBar(); renderNoShow();
   document.getElementById("doneBanner").style.display="none";
   document.getElementById("callout").innerHTML='按「抽下一位」開始：第一層先抽出各組組長 🎡';
   setReel(["準備抽籤"]);
@@ -293,7 +298,7 @@ function memberLi(n){
   if(LEADERS.has(n)) tag+='<span class="tag tag-ld">👑組長</span>';
   else if(OFFICERS.has(n)) tag+='<span class="tag tag-of">理監事</span>';
   else if(VICE_SEC.has(n)) tag+='<span class="tag tag-vs">副祕書長</span>';
-  else tag+='<span class="tag tag-mb">會姐</span>';
+  else tag+='<span class="tag tag-mb">會員</span>';
   if(TAGS[n]==="宜") tag+='<span class="tag tag-yl">宜蘭</span>';
   if(TAGS[n]==="桃") tag+='<span class="tag tag-ty">桃園</span>';
   li.innerHTML=`<span>${n}</span>${tag}`;
@@ -303,19 +308,25 @@ function updateCounter(){
   document.getElementById("counter").textContent=`已入組 ${placedCount()} / ${totalPeople()}`;
 }
 function remaining(){return queues.reduce((s,q)=>s+q.reduce((a,u)=>a+u.names.length,0),0);}
+function renderNoShow(){
+  const el=document.getElementById("noshow"); if(!el) return;
+  if(!NOSHOW || !NOSHOW.length){ el.style.display="none"; return; }
+  el.style.display="block";
+  el.innerHTML=`<h4>🚫 不參加抽籤（${NOSHOW.length} 位）</h4>`+NOSHOW.map(n=>`<span class="nm">${n}</span>`).join("");
+}
 function updateLeadersBar(){
   const el=document.getElementById("leadbar"); if(!el) return;
   const names=[...LEADERS].map(n=>`<span class="g"><b>${n}</b></span>`).join("");
-  el.innerHTML=`👑 四位組長（第一層現場抽組）：${names}<br><span class="of">抽籤順序：① 組長抽組 → ② 理監事 → ③ 會姐 → ④ 副祕書長</span>`;
+  el.innerHTML=`👑 四位組長（第一層現場抽組）：${names}<br><span class="of">抽籤順序：① 組長抽組 → ② 理監事 → ③ 會員 → ④ 副祕書長</span>`;
 }
 function roundHasPeople(r){return queues.some(q=>q.length && q[0].round===r);}
 const ROUND_INFO={
   1:["① 第一層 · 各組抽組長","linear-gradient(90deg,#f43f5e,#fb7185)"],
   2:["② 第二層 · 理監事","linear-gradient(90deg,#facc15,#fb923c)"],
-  3:["③ 第三層 · 會姐","linear-gradient(90deg,#38bdf8,#818cf8)"],
+  3:["③ 第三層 · 會員","linear-gradient(90deg,#38bdf8,#818cf8)"],
   4:["④ 第四層 · 副祕書長","linear-gradient(90deg,#a78bfa,#7c3aed)"]
 };
-const ROUND_SHORT={1:"組長",2:"理監事",3:"會姐",4:"副祕書長"};
+const ROUND_SHORT={1:"組長",2:"理監事",3:"會員",4:"副祕書長"};
 function lowestRound(){let lo=null;queues.forEach(q=>{if(q.length){const r=q[0].round;if(lo===null||r<lo)lo=r;}});return lo;}
 function updateRoundBar(){
   const rb=document.getElementById("roundbar"); if(!rb) return;
