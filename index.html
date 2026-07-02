@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華亮第三屆會姐分組</title>
+<style>
+  :root{
+    --g1:#1e3a8a; --g1b:#2b4bb0;   /* 亮1 深藍 */
+    --g2:#38bdf8; --g2b:#0ea5e9;   /* 亮2 水藍 */
+    --g3:#f97316; --g3b:#fb923c;   /* 亮3 橘 */
+    --g4:#facc15; --g4b:#fde047;   /* 亮4 黃 */
+    --ink:#1f2937; --bg:#0f172a; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:radial-gradient(1200px 600px at 50% -10%,#1e293b,#0f172a 60%);color:#e5e7eb;min-height:100vh}
+  header{text-align:center;padding:20px 16px 6px}
+  header h1{margin:0;font-size:26px;letter-spacing:2px;
+    background:linear-gradient(90deg,#facc15,#fb923c,#38bdf8,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{margin:6px 0 0;color:#94a3b8;font-size:13px}
+  .wrap{max-width:1180px;margin:0 auto;padding:12px 16px 60px}
+
+  /* 滾輪 */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px;margin:10px 0 22px}
+  .leadbar{max-width:920px;margin:2px auto 4px;text-align:center;font-size:15px;color:#e5e7eb;
+    background:rgba(255,255,255,.06);border:1px solid rgba(250,204,21,.35);border-radius:14px;padding:11px 16px;line-height:1.9}
+  .leadbar .g{display:inline-block;margin:2px 4px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700}
+  .leadbar b{color:#facc15;font-size:16px}
+  .leadbar .of{color:#c4b5fd;font-weight:800}
+  .roundbar{font-size:20px;font-weight:900;letter-spacing:2px;color:#0b1220;
+    background:linear-gradient(90deg,#facc15,#fb923c);padding:8px 26px;border-radius:999px;
+    box-shadow:0 6px 20px rgba(251,146,60,.4)}
+  .reel-frame{position:relative;width:min(660px,94vw);height:216px;border-radius:26px;overflow:hidden;
+    background:linear-gradient(#0e1526,#080d18);
+    border:4px solid transparent;background-clip:padding-box;
+    box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.65),
+      0 0 0 4px rgba(250,204,21,.25),0 0 42px rgba(250,204,21,.35);
+    animation:glow 2.6s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.65),0 0 0 4px rgba(250,204,21,.22),0 0 34px rgba(250,204,21,.3)}
+    50%{box-shadow:0 18px 60px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.65),0 0 0 4px rgba(251,146,60,.4),0 0 60px rgba(251,146,60,.55)}}
+  .reel-frame::before,.reel-frame::after{content:"";position:absolute;left:0;right:0;height:72px;z-index:3;pointer-events:none}
+  .reel-frame::before{top:0;background:linear-gradient(#080d18,transparent)}
+  .reel-frame::after{bottom:0;background:linear-gradient(transparent,#080d18)}
+  .reel-line{position:absolute;left:0;right:0;top:50%;height:72px;transform:translateY(-50%);z-index:2;
+    border-top:3px solid rgba(250,204,21,.7);border-bottom:3px solid rgba(250,204,21,.7);
+    background:linear-gradient(90deg,rgba(250,204,21,.06),rgba(251,146,60,.12),rgba(250,204,21,.06))}
+  .reel{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;will-change:transform}
+  .reel div{height:72px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;
+    letter-spacing:2px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.7),0 0 18px rgba(250,204,21,.25);white-space:nowrap}
+
+  .callout{min-height:30px;text-align:center;font-size:15px;color:#cbd5e1}
+  .callout b{color:#facc15}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+  button{font-family:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;font-size:16px;cursor:pointer;
+    transition:transform .08s ease,filter .2s;color:#0b1220}
+  button:active{transform:translateY(1px) scale(.99)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-main{background:linear-gradient(90deg,#facc15,#fb923c);box-shadow:0 8px 20px rgba(251,146,60,.35);font-size:18px;padding:15px 30px}
+  .btn-ghost{background:#1e293b;color:#cbd5e1;box-shadow:inset 0 0 0 1px #334155}
+  .counter{color:#94a3b8;font-size:14px;margin-left:4px}
+
+  /* 四組 */
+  .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  @media(max-width:820px){.groups{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.groups{grid-template-columns:1fr}}
+  .group{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);color:var(--ink);display:flex;flex-direction:column}
+  .group .head{padding:12px 14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .group .head .headmain{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .group .head .gname{font-size:16px;line-height:1.1}
+  .group .head .lead{font-size:18px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.24);
+    padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:flex-start;
+    box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .group .head small{font-weight:700;opacity:.95;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:999px;font-size:13px;flex-shrink:0}
+  .g1 .head{background:linear-gradient(135deg,var(--g1),var(--g1b))}
+  .g2 .head{background:linear-gradient(135deg,var(--g2b),var(--g2))}
+  .g3 .head{background:linear-gradient(135deg,var(--g3),var(--g3b))}
+  .g4 .head{background:linear-gradient(135deg,#eab308,var(--g4))}
+  .g4 .head{color:#5b3d00}
+  .members{list-style:none;margin:0;padding:8px;display:flex;flex-direction:column;gap:5px;min-height:60px}
+  .members li{padding:8px 10px;border-radius:9px;background:#f3f4f6;font-size:15px;font-weight:600;
+    display:flex;align-items:center;gap:6px;animation:pop .45s cubic-bezier(.18,1.4,.4,1)}
+  .members li .tag{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:auto;color:#fff}
+  .tag-yl{background:#0ea5e9}.tag-ty{background:#f97316}.tag-ld{background:#dc2626}.tag-of{background:#7c3aed}.tag-mb{background:#059669}.tag-vs{background:#db2777}
+  @keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.85)}to{opacity:1;transform:none}}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 2px}
+  .link{background:none;color:#94a3b8;box-shadow:none;font-size:13px;padding:6px 10px;text-decoration:underline}
+  dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:92vw;background:#fff;color:#1f2937}
+  dialog::backdrop{background:rgba(2,6,23,.7)}
+  .dlg{padding:20px}
+  .dlg h3{margin:0 0 6px}
+  .dlg p{color:#6b7280;font-size:13px;margin:0 0 12px;line-height:1.6}
+  textarea{width:100%;height:210px;border:1px solid #d1d5db;border-radius:10px;padding:10px;font-size:14px;font-family:inherit;resize:vertical}
+  .dlg .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .dlg label{font-size:13px;color:#374151;font-weight:600}
+  .dlg input[type=number]{width:70px;padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+  .chip{font-size:12px;background:#eef2ff;color:#3730a3;padding:3px 8px;border-radius:999px}
+  .done-banner{text-align:center;font-size:20px;font-weight:800;color:#facc15;margin-top:18px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>華亮第三屆會姐分組</h1>
+  <p>72 位會員 · 分四組 · 四層順序：① 組長抽組 → ② 理監事 → ③ 會姐 → ④ 副祕書長 · 每層 亮1→亮2→亮3→亮4 輪流</p>
+</header>
+
+<div class="wrap">
+  <div class="leadbar" id="leadbar"></div>
+  <div class="stage">
+    <div class="roundbar" id="roundbar">① 第一層 · 各組抽組長</div>
+    <div class="reel-frame">
+      <div class="reel-line"></div>
+      <div class="reel" id="reel"><div>準備抽籤</div></div>
+    </div>
+    <div class="callout" id="callout">按「抽下一位」開始，滾輪會轉出下一位會員 🎡</div>
+    <div class="controls">
+      <button class="btn-main" id="drawBtn">🎡 抽下一位</button>
+      <button class="btn-ghost" id="autoBtn">⏩ 自動抽完</button>
+      <button class="btn-ghost" id="resetBtn">↺ 重新洗牌</button>
+      <span class="counter" id="counter">已抽 0 / 72</span>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="link" id="editBtn">✏️ 編輯名單 / 設定</button>
+    <button class="link" id="printBtn">🖨️ 列印 / 存 PDF</button>
+    <button class="link" id="copyBtn">📋 複製分組結果</button>
+  </div>
+
+  <div class="groups" id="groups"></div>
+  <div class="done-banner" id="doneBanner">🎉 全部抽完囉！四組分組完成 🎉</div>
+</div>
+
+<dialog id="settings">
+  <div class="dlg">
+    <h3>編輯名單與設定</h3>
+    <p>每行一個名字。修改後按「套用並重新洗牌」。綁定同組的人請用逗號寫在同一行（例如：<span class="chip">林晏妘,陳美伈</span>）。</p>
+    <label>參加名單（含綁定，逗號代表同組）</label>
+    <textarea id="namesArea"></textarea>
+    <div class="row">
+      <label>分成幾組：</label><input type="number" id="groupCount" min="2" max="8" value="4">
+      <span class="chip">目前綁定：宜蘭 2、桃園 2</span>
+    </div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px">
+      <button class="btn-ghost" id="cancelBtn">取消</button>
+      <button class="btn-main" id="applyBtn">套用並重新洗牌</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+// ===== 資料 =====
+// 綁定同組：用陣列表示。單人也用單元素陣列，方便統一處理。
+const RAW = [
+  ["林晏妘","陳美伈"],          // 宜蘭 · 同組
+  ["程靜芸","薛淑慧"],          // 桃園 · 同組
+  ["俞東美"],["李雪吟"],["吳貴妹"],["江秀玲"],["戴秀珍"],["王瑩婷"],["林慧如"],
+  ["夏繼瓊"],["莊倫綺"],["俞詩萍"],["陳寧"],["謝麗珠"],["周金偉"],["李淑媛"],
+  ["葛玟良"],["梁美珠"],["簡仁芳"],["林雅雯"],["蔡菲芳"],["黃薰瑤"],["張淑芳"],
+  ["高月珠"],["黃鈺媖"],["洪靜姿"],["陳淑雯"],["王美婷"],["柯秀真"],["黃寶春"],
+  ["張凱淋"],["李燕青"],["李何美英"],["趙惠珍"],["江宜汾"],["劉麗麗"],["張鶯"],
+  ["孫芳蘭"],["陳惠湘"],["蔡宜容"],["許若慈"],["蔡麗雲"],["馮依苹"],["賴秀美"],
+  ["張德懿"],["林吟芝"],["黃雪芬"],["韓舜君"],["洪小文"],["陳鳳敏"],["葉思妤"],
+  ["張雲喬"],["張齊玲"],["黃秋萍"],["余莉媚"],["錢筠"],["陳金秀"],["連素岑"],
+  ["陳貴英"],["陳翊婕"],["徐淑惠"],["鄭旭紋"],["黃如君"],["林芳儀"],["李逸蓁"],
+  ["謝麗鶯"],["黃佩琳"],["楊薇穎"],["張彤綾"],["游健玲"]
+];
+const TAGS = {"林晏妘":"宜","陳美伈":"宜","程靜芸":"桃","薛淑慧":"桃"};
+const LEADERS = new Set(["王瑩婷","高月珠","薛淑慧","徐淑惠"]); // 組長
+const OFFICERS = new Set(["黃薰瑤","李雪吟","蔡菲芳","林吟芝","林慧如","夏繼瓊","陳寧","謝麗珠",
+  "周金偉","程靜芸","李淑媛","梁美珠","王美婷","張凱淋","李燕青","張鶯","孫芳蘭","黃雪芬",
+  "許若慈","賴秀美","張齊玲","戴秀珍","陳惠湘","韓舜君","陳鳳敏"]); // 理監事（25 位，王美婷去重）
+const VICE_SEC = new Set(["黃鈺媖","陳貴英","黃佩琳","楊薇穎"]); // 副祕書長（第四層，4 位）
+// 抽籤四層順序：組長(1) → 理監事(2) → 會姐(3) → 副祕書長(4)。
+// 會姐＝不屬於前述任何身分者（含原一般會姐與尚未歸類的 12 位）。
+function roundOfName(n){ return LEADERS.has(n)?1 : OFFICERS.has(n)?2 : VICE_SEC.has(n)?4 : 3; }
+const GROUP_META = [
+  {cls:"g1",name:"亮1 · 深藍"},
+  {cls:"g2",name:"亮2 · 水藍"},
+  {cls:"g3",name:"亮3 · 橘色"},
+  {cls:"g4",name:"亮4 · 黃色"},
+];
+
+let units=[], numGroups=4, groups=[], caps=[], queues=[], curGroup=0, groupLeader=[], leaderRevealed=[], activeRound=1, spinning=false, autoTimer=null;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function placedCount(){return groups.reduce((s,g)=>s+g.length,0);}   // 已入組人數
+function totalPeople(){return placedCount()+remaining();}            // 全部人數（固定 = 名單總數）
+
+function setup(){
+  clearInterval(autoTimer); autoTimer=null;
+  const total = RAW.reduce((s,u)=>s+u.length,0);
+  const base=Math.floor(total/numGroups), rem=total%numGroups;
+  caps = Array.from({length:numGroups},(_,i)=>base+(i<rem?1:0)); // 每組容量（含組長）
+
+  // 1) 組長隨機分到四組（一組一位；第一層現場抽組決定，不預先公布）
+  const leaderArr = shuffle([...LEADERS]);
+  groupLeader = Array.from({length:numGroups},(_,i)=>leaderArr[i]||null);
+  leaderRevealed = Array(numGroups).fill(false);
+  const leaderGroupOf = {}; groupLeader.forEach((n,i)=>{ if(n) leaderGroupOf[n]=i; });
+
+  groups = Array.from({length:numGroups},()=>[]);
+  const used = Array(numGroups).fill(0);
+  const offCnt = Array(numGroups).fill(0); // 每組理監事人數（用來讓第二層平均）
+
+  // 2) 建立抽籤單元。每人 round 依身分：組長1 → 理監事2 → 會姐3 → 副祕書長4
+  //    綁定：桃園(程靜芸+薛淑慧)因薛淑慧是組長，程靜芸綁到薛淑慧的組；宜蘭兩人同輪同組
+  const forced=[]; // 綁到特定組（含組長本身、綁到組長組的成員）
+  const free=[];   // 需分配的單元
+  // 2a) 組長單元（第一層抽出，g 已定）
+  groupLeader.forEach((n,i)=>{ if(n){ forced.push({names:[n],round:1,g:i}); used[i]++; } });
+  // 2b) 其餘依 RAW 綁定關係
+  RAW.forEach(u=>{
+    const leaderIn=u.find(n=>LEADERS.has(n));
+    const rest=u.filter(n=>!LEADERS.has(n));
+    if(leaderIn!==undefined){
+      rest.forEach(n=>forced.push({names:[n],g:leaderGroupOf[leaderIn],round:roundOfName(n)}));
+    } else if(u.length>1){
+      free.push({names:u.slice(),round:roundOfName(u[0])}); // 宜蘭：同組同輪
+    } else {
+      free.push({names:u.slice(),round:roundOfName(u[0])});
+    }
+  });
+  forced.forEach(f=>{ used[f.g]+=f.names.length; if(f.round===2) offCnt[f.g]+=f.names.length; });
+
+  const r2=free.filter(u=>u.round===2); // 理監事
+  const r4=free.filter(u=>u.round===4); // 副祕書長
+  const r3=free.filter(u=>u.round===3); // 會姐
+  const vsCnt=Array(numGroups).fill(0);
+  // 3a) 理監事（第二層）：分到「理監事最少」的組 → 幹部平均分布
+  shuffle(r2).forEach(u=>{
+    let cand=[]; for(let i=0;i<numGroups;i++) if(caps[i]-used[i]>=u.names.length) cand.push(i);
+    if(!cand.length) cand=[...Array(numGroups).keys()];
+    const m=Math.min(...cand.map(i=>offCnt[i])); cand=cand.filter(i=>offCnt[i]===m);
+    u.g=cand[Math.floor(Math.random()*cand.length)]; used[u.g]+=u.names.length; offCnt[u.g]+=u.names.length;
+  });
+  // 3b) 副祕書長（第四層）：分到「副祕書長最少」的組 → 盡量一組一位
+  shuffle(r4).forEach(u=>{
+    let cand=[]; for(let i=0;i<numGroups;i++) if(caps[i]-used[i]>=u.names.length) cand.push(i);
+    if(!cand.length) cand=[...Array(numGroups).keys()];
+    const m=Math.min(...cand.map(i=>vsCnt[i])); cand=cand.filter(i=>vsCnt[i]===m);
+    u.g=cand[Math.floor(Math.random()*cand.length)]; used[u.g]+=u.names.length; vsCnt[u.g]+=u.names.length;
+  });
+  // 3c) 會姐（第三層）：大單元（綁定）優先、追蹤容量 → 每組人數補到平均
+  shuffle(r3).sort((a,b)=>b.names.length-a.names.length).forEach(u=>{
+    let cand=[]; for(let i=0;i<numGroups;i++) if(caps[i]-used[i]>=u.names.length) cand.push(i);
+    if(!cand.length) cand=[...Array(numGroups).keys()];
+    const m=Math.min(...cand.map(i=>used[i])); cand=cand.filter(i=>used[i]===m);
+    u.g=cand[Math.floor(Math.random()*cand.length)]; used[u.g]+=u.names.length;
+  });
+
+  // 4) 抽籤佇列：每組內按層次排序（組長→理監事→會姐→副祕書長），同層隨機
+  units=[...forced,...r2,...r4,...r3];
+  queues=Array.from({length:numGroups},()=>[]);
+  units.forEach(u=>queues[u.g].push(u));
+  queues.forEach(q=>{ shuffle(q); q.sort((a,b)=>a.round-b.round); });
+  curGroup=0; activeRound=1; spinning=false;
+  renderGroups(); updateCounter(); updateRoundBar(); updateLeadersBar();
+  document.getElementById("doneBanner").style.display="none";
+  document.getElementById("callout").innerHTML='按「抽下一位」開始：第一層先抽出各組組長 🎡';
+  setReel(["準備抽籤"]);
+  document.getElementById("drawBtn").disabled=false;
+  document.getElementById("autoBtn").disabled=false;
+}
+
+function renderGroups(){
+  const box=document.getElementById("groups"); box.innerHTML="";
+  groups.forEach((g,i)=>{
+    const m=GROUP_META[i]||{cls:"g1",name:"第"+(i+1)+"組"};
+    const el=document.createElement("div"); el.className="group "+m.cls;
+    el.innerHTML=`<div class="head">
+        <div class="headmain"><span class="gname">${m.name}</span><span class="lead">👑 組長 ${leaderRevealed[i]?groupLeader[i]:"？"}</span></div>
+        <small>${g.length} / ${caps[i]}</small>
+      </div>
+      <ul class="members" id="mem${i}"></ul>`;
+    box.appendChild(el);
+    const ul=el.querySelector("ul");
+    g.forEach(n=>ul.appendChild(memberLi(n)));
+  });
+}
+function memberLi(n){
+  const li=document.createElement("li");
+  let tag="";
+  if(LEADERS.has(n)) tag+='<span class="tag tag-ld">👑組長</span>';
+  else if(OFFICERS.has(n)) tag+='<span class="tag tag-of">理監事</span>';
+  else if(VICE_SEC.has(n)) tag+='<span class="tag tag-vs">副祕書長</span>';
+  else tag+='<span class="tag tag-mb">會姐</span>';
+  if(TAGS[n]==="宜") tag+='<span class="tag tag-yl">宜蘭</span>';
+  if(TAGS[n]==="桃") tag+='<span class="tag tag-ty">桃園</span>';
+  li.innerHTML=`<span>${n}</span>${tag}`;
+  return li;
+}
+function updateCounter(){
+  document.getElementById("counter").textContent=`已入組 ${placedCount()} / ${totalPeople()}`;
+}
+function remaining(){return queues.reduce((s,q)=>s+q.reduce((a,u)=>a+u.names.length,0),0);}
+function updateLeadersBar(){
+  const el=document.getElementById("leadbar"); if(!el) return;
+  const names=[...LEADERS].map(n=>`<span class="g"><b>${n}</b></span>`).join("");
+  el.innerHTML=`👑 四位組長（第一層現場抽組）：${names}<br><span class="of">抽籤順序：① 組長抽組 → ② 理監事 → ③ 會姐 → ④ 副祕書長</span>`;
+}
+function roundHasPeople(r){return queues.some(q=>q.length && q[0].round===r);}
+const ROUND_INFO={
+  1:["① 第一層 · 各組抽組長","linear-gradient(90deg,#f43f5e,#fb7185)"],
+  2:["② 第二層 · 理監事","linear-gradient(90deg,#facc15,#fb923c)"],
+  3:["③ 第三層 · 會姐","linear-gradient(90deg,#38bdf8,#818cf8)"],
+  4:["④ 第四層 · 副祕書長","linear-gradient(90deg,#a78bfa,#7c3aed)"]
+};
+const ROUND_SHORT={1:"組長",2:"理監事",3:"會姐",4:"副祕書長"};
+function lowestRound(){let lo=null;queues.forEach(q=>{if(q.length){const r=q[0].round;if(lo===null||r<lo)lo=r;}});return lo;}
+function updateRoundBar(){
+  const rb=document.getElementById("roundbar"); if(!rb) return;
+  const r=lowestRound();
+  if(r===null){rb.textContent="✅ 分組完成";rb.style.background="linear-gradient(90deg,#34d399,#10b981)";return;}
+  rb.textContent=ROUND_INFO[r][0]; rb.style.background=ROUND_INFO[r][1];
+}
+
+// ===== 滾輪動畫 =====
+function setReel(list){
+  const reel=document.getElementById("reel");
+  reel.style.transition="none"; reel.style.transform="translateY(0)";
+  reel.innerHTML=list.map(t=>`<div>${t}</div>`).join("");
+}
+function spinTo(finalName,cb){
+  const reel=document.getElementById("reel");
+  const pool=[];
+  const flat=[]; units.forEach(u=>u.names.forEach(n=>flat.push(n)));
+  for(let i=0;i<26;i++) pool.push(flat[Math.floor(Math.random()*flat.length)]||"華亮會");
+  pool.push(finalName);
+  setReel(pool);
+  const rowH=72, stop=(pool.length-1)*rowH;
+  reel.getBoundingClientRect(); // reflow
+  reel.style.transition="transform 2.1s cubic-bezier(.12,.62,.16,1)";
+  reel.style.transform=`translateY(-${stop}px)`;
+  setTimeout(cb,2160);
+}
+
+function drawNext(){
+  if(spinning) return;
+  if(remaining()===0){finish();return;}
+  // 輪次控制：第一輪（理監事）全部抽完，才進入第二輪
+  if(!roundHasPeople(activeRound)) activeRound++;
+  // 從 curGroup 開始，找到第一個「本輪還有人」的組（本輪已抽完的組會自動跳過）
+  let gi=-1;
+  for(let k=0;k<numGroups;k++){const idx=(curGroup+k)%numGroups; if(queues[idx].length && queues[idx][0].round===activeRound){gi=idx;break;}}
+  if(gi<0){ // 保底：找任何還有人的組
+    for(let k=0;k<numGroups;k++){const idx=(curGroup+k)%numGroups; if(queues[idx].length){gi=idx;break;}}
+  }
+  if(gi<0){finish();return;}
+  spinning=true;
+  document.getElementById("drawBtn").disabled=true;
+  document.getElementById("autoBtn").disabled=true;
+  const unit=queues[gi].shift();
+  const meta=GROUP_META[gi]||{name:"第"+(gi+1)+"組"};
+  const rtxt=ROUND_SHORT[unit.round]||"";
+  const label=unit.names.length>1?unit.names.join("＋")+"（綁定同組）":unit.names[0];
+  const verb=unit.round===1?"抽組長":"抽";
+  document.getElementById("callout").innerHTML=`輪到 <b>${meta.name}</b>（${rtxt}），滾輪轉動中…`;
+  spinTo(unit.names[0],()=>{
+    // 落組
+    unit.names.forEach(n=>groups[gi].push(n));
+    const ul=document.getElementById("mem"+gi);
+    unit.names.forEach(n=>ul.appendChild(memberLi(n)));
+    const groupEl=document.querySelectorAll(".group")[gi];
+    // 更新該組人數徽章
+    groupEl.querySelector("small").textContent=`${groups[gi].length} / ${caps[gi]}`;
+    // 第一層抽到組長 → 揭曉並填入該組標題
+    if(unit.round===1){ leaderRevealed[gi]=true; groupEl.querySelector(".lead").textContent=`👑 組長 ${groupLeader[gi]}`; }
+    const done=unit.round===1?`<b>${meta.name}</b> 的組長是 <b>${label}</b> 👑`:`<b>${meta.name}</b>：抽到 <b>${label}</b> ✨`;
+    document.getElementById("callout").innerHTML=`${done}　下一位換下一組`;
+    curGroup=(gi+1)%numGroups; spinning=false; updateCounter(); updateRoundBar();
+    if(remaining()===0){finish();}
+    else{document.getElementById("drawBtn").disabled=false;document.getElementById("autoBtn").disabled=false;}
+  });
+}
+function finish(){
+  clearInterval(autoTimer);autoTimer=null;
+  document.getElementById("drawBtn").disabled=true;
+  document.getElementById("autoBtn").disabled=true;
+  document.getElementById("doneBanner").style.display="block";
+  document.getElementById("callout").innerHTML=`四組分組完成，共 ${totalPeople()} 人 🎉`;
+  updateRoundBar();
+  setReel(["🎉 完成 🎉"]);
+}
+function autoRun(){
+  if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById("autoBtn").textContent="⏩ 自動抽完";return;}
+  document.getElementById("autoBtn").textContent="⏸ 暫停";
+  const tick=()=>{ if(remaining()===0||spinning) return; drawNext(); };
+  drawNext();
+  autoTimer=setInterval(tick,2500);
+}
+
+// ===== 事件 =====
+document.getElementById("drawBtn").onclick=drawNext;
+document.getElementById("resetBtn").onclick=setup;
+document.getElementById("autoBtn").onclick=autoRun;
+document.getElementById("editBtn").onclick=()=>{
+  document.getElementById("namesArea").value=RAW.map(u=>u.join(",")).join("\n");
+  document.getElementById("groupCount").value=numGroups;
+  document.getElementById("settings").showModal();
+};
+document.getElementById("cancelBtn").onclick=()=>document.getElementById("settings").close();
+document.getElementById("applyBtn").onclick=()=>{
+  const lines=document.getElementById("namesArea").value.split("\n").map(l=>l.trim()).filter(Boolean);
+  RAW.length=0;
+  lines.forEach(l=>RAW.push(l.split(/[,，]/).map(s=>s.trim()).filter(Boolean)));
+  numGroups=Math.max(2,Math.min(8,parseInt(document.getElementById("groupCount").value)||4));
+  document.getElementById("settings").close();
+  setup();
+};
+document.getElementById("printBtn").onclick=()=>window.print();
+document.getElementById("copyBtn").onclick=()=>{
+  let txt="第三屆華亮會 分組結果\n\n";
+  groups.forEach((g,i)=>{txt+=(GROUP_META[i]?.name||"第"+(i+1)+"組")+"（"+g.length+"人）：\n"+g.join("、")+"\n\n";});
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById("copyBtn");const o=b.textContent;b.textContent="✅ 已複製";setTimeout(()=>b.textContent=o,1500);
+  });
+};
+
+setup();
+</script>
+</body>
+</html>
